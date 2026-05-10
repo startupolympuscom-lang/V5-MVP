@@ -1,0 +1,5 @@
+{
+  "name": "Startup Olympus",
+  "description": "A comprehensive platform for startup founders, mentors, and investors featuring social networking, incubation portals, legal libraries, and more.",
+  "requestFramePermissions": ["camera", "microphone", "geolocation"]
+}

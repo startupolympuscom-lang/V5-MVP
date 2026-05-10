@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@100..900&display=swap');
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --brand-primary: #D0F532;
+  --brand-primary-rgb: 208, 245, 50;
+  --brand-secondary: #e1ff66;
+  --brand-primary-foreground: #0f172a;
+}
+
+.dark {
+  --brand-primary: #D0F532;
+  --brand-primary-rgb: 208, 245, 50;
+  --brand-secondary: #e1ff66;
+  --brand-primary-foreground: #0f172a;
+}
+
+@theme {
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-primary-rgb: var(--brand-primary-rgb);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-primary-foreground: var(--brand-primary-foreground);
+  --color-brand-accent: #FF6321;
+  --color-brand-accent-rgb: 255, 99, 33;
+  
+  --font-display: "Anton", sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Inter", sans-serif;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-spin-slow: spin-slow 8s linear infinite;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100;
+  }
+}
+
+.prose table {
+  @apply w-full border-collapse my-8;
+}
+
+.prose th, .prose td {
+  @apply border border-slate-200 dark:border-slate-700 p-4 text-left;
+}
+
+.prose th {
+  @apply bg-slate-50 dark:bg-slate-800 font-bold;
+}
+
+.prose p {
+  @apply mb-8 leading-relaxed;
+}
+
+.prose h1, .prose h2, .prose h3 {
+  @apply mt-12 mb-6 font-black tracking-tight text-slate-900 dark:text-white;
+}
+
+.prose ul, .prose ol {
+  @apply my-8 space-y-3;
+}
+
+.prose li {
+  @apply pl-2;
+}
+
+@layer utilities {
+  .marquee-container {
+    @apply overflow-hidden whitespace-nowrap;
+  }
+  .marquee-content {
+    @apply inline-block animate-marquee;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .mask-edges-vertical {
+    mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+  }
+  .glass {
+    @apply bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border border-white/20 dark:border-slate-800/20 shadow-xl;
+  }
+}
